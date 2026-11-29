@@ -266,10 +266,11 @@ class ARConnector
         $this->lastPagingData = $return['paging'] ?? null;
 
         $this->lastTotalRecords = $this->lastPagingData['totalRecords'] ?? null;
-
         if (isset($return['data']) && is_array($return['data'])) {
             return $return['data'];
-        } elseif (is_array($return)) {
+        }
+
+        if (is_array($return)) {
             return $return;
         }
 
