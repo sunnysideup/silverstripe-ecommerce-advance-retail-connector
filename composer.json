@@ -21,7 +21,7 @@
   ],
   "require": {
     "silverstripe/framework": "^6.3.10",
-    "sunnysideup/ecommerce": "^33.0",
+    "sunnysideup/ecommerce": "dev-main",
     "silverstripe/recipe-cms": "^6.0",
     "sunnysideup/flush": "dev-main",
     "guzzlehttp/guzzle": "*"
