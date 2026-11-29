@@ -52,7 +52,7 @@ class ProductPrices extends ARConnector
         if ($products === null) {
             return null;
         }
-        if (! empty($products)) {
+        if ($products !== []) {
             //make sure to do a false comparison because we do not know type of data.
             $key = array_search($productCode, array_column($products, 'id'), false);
 

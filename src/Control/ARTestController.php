@@ -29,6 +29,7 @@ use Sunnysideup\Flush\FlushNowImplementor;
 class ARTestController extends Controller
 {
     use FlushNow;
+
     private static $url_segment = 'admin-test/advanceretailtest';
 
     /**
@@ -38,10 +39,15 @@ class ARTestController extends Controller
     private static bool $allow_writes_when_not_live = false;
 
     protected CustomerDetails $arConnectionCustomerDetails;
+
     protected CustomerOrder $arConnectionCustomerOrder;
+
     private ProductCategories $arConnectionProductCategories;
+
     private ProductDetails $arConnectionProductDetails;
+
     private ProductPrices $arConnectionProductPrices;
+
     private ProductStock $arConnectionProductStock;
 
     private static $allowed_actions = [
@@ -244,7 +250,7 @@ class ARTestController extends Controller
     {
         $this->setApis();
 
-        $itemid = ((int) $request->Param('ID')) ?: rand(100000, 9999999);
+        $itemid = ((int) $request->Param('ID')) ?: random_int(100000, 9999999);
         $this->showHeader('Show extra details for Product with ID = ' . $itemid);
 
         $this->showResults($this->arConnectionProductDetails->getProductDetailsExtra($itemid));

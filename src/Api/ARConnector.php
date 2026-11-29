@@ -75,8 +75,11 @@ class ARConnector
     private static string $base_path = 'ARESAPI';
 
     private static string $class_name_for_product = Product::class;
+
     private static string $class_name_for_product_groups = ProductGroup::class;
+
     private static int $time_out = 2;
+
     private static bool $verify_ssl = true;
 
     public function __construct()
@@ -266,7 +269,8 @@ class ARConnector
         }
         if (isset($return['data']) && is_array($return['data'])) {
             return $return['data'];
-        } elseif (is_array($return)) {
+        }
+        if (is_array($return)) {
             return $return;
         }
         return null;

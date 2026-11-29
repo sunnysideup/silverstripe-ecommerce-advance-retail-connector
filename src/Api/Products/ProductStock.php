@@ -49,7 +49,7 @@ class ProductStock extends ARConnector
             foreach ($response as $itemData) {
                 if (isset($itemData['itemId'])) {
                     $itemID = $itemData['itemId'];
-                    $productsAvailable[$itemID][self::ALL_BRANCH_ID] = $productsAvailable[$itemID][self::ALL_BRANCH_ID] ?? 0;
+                    $productsAvailable[$itemID][self::ALL_BRANCH_ID] ??= 0;
                     foreach ($itemData['branchAvailabilities'] as $branchData) {
                         $availablePerBranch = (int) ($branchData['available'] ?? 0);
                         if ($this->config()->get('ignore_negative_stock')) {

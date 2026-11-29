@@ -78,8 +78,8 @@ class CustomerOrder extends ARConnector
             if (null === $result) {
                 return null;
             }
-        } catch (Throwable $exception) {
-            $this->logError($exception->getMessage());
+        } catch (Throwable $throwable) {
+            $this->logError($throwable->getMessage());
 
             return null;
         }
@@ -106,7 +106,7 @@ class CustomerOrder extends ARConnector
         ?int $branchId = 1,
         ?int $workstationId = 0
     ): array|string|int|null {
-        if (! $order || ! $order->exists()) {
+        if (! $order instanceof Order || ! $order->exists()) {
             return 'There is no order to send.';
         }
         // only one process at a time can send a particular order.
@@ -172,16 +172,16 @@ class CustomerOrder extends ARConnector
                     'No usable order id from AR. Raw response: ' . ($this->getLastRawResponse() !== '' ? substr($this->getLastRawResponse(), 0, 500) : '(none)')
                 );
             }
-        } catch (Throwable $e) {
+        } catch (Throwable $throwable) {
             //what should we do if the order is unable to be succesfully created?
-            $this->logError($e->getMessage());
+            $this->logError($throwable->getMessage());
             $result = null;
         } finally {
             try {
                 if ($hasLock) {
                     DB::get_conn()->releaseLock($lockName);
                 }
-            } catch (Throwable $throwable) {
+            } catch (Throwable) {
                 // nothing we can do
             }
         }

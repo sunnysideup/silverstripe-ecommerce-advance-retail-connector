@@ -119,7 +119,7 @@ class OrderStatusLogSendOrderToAdvanceRetail extends OrderStatusLog
                     $order->AdvanceRetailOrderID = $result;
                     try {
                         $order->write();
-                    } catch (Throwable $throwable) {
+                    } catch (Throwable) {
                         // the id is already stored in the database by createOrder
                     }
                     $this->Note = 'Order has successfully been created in the Advance Retail API.';
@@ -162,7 +162,7 @@ class OrderStatusLogSendOrderToAdvanceRetail extends OrderStatusLog
                 $email = new Email($to, $to, $subject . ' - ' . Director::absoluteBaseURL(), $body);
                 $email->send();
             }
-        } catch (Throwable $throwable) {
+        } catch (Throwable) {
             // nothing we can do
         }
     }

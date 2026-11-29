@@ -5,12 +5,11 @@ namespace Sunnysideup\EcommerceAdvanceRetailConnector\Extensions;
 use SilverStripe\Core\Extension;
 use SilverStripe\Forms\FieldList;
 use SilverStripe\Forms\ReadonlyField;
-use SilverStripe\ORM\DataExtension;
 
 /**
  * Class \Sunnysideup\EcommerceAdvanceRetailConnector\Extensions\MemberExtension
  *
- * @property \SilverStripe\Security\Member|\Sunnysideup\EcommerceAdvanceRetailConnector\Extensions\MemberExtension $owner
+ * @property \SilverStripe\Security\Member|MemberExtension $owner
  * @property int $AdvanceRetailCustomerID
  */
 class MemberExtension extends Extension

@@ -52,7 +52,7 @@ class OrderHelpers
                     'quantity' => (float) -1 * (float) $orderItem->Quantity, //must be negative
                     'unitPrice' => $orderItem->getUnitPrice(),
                     'unitCost' => 0, // what should we put here?
-                    'tax' => $taxModifier ? round($taxModifier->getTotalTaxPerLineItem($orderItem)) : 0, // no GST modifier (e.g. tax free airport orders)
+                    'tax' => $taxModifier instanceof GSTTaxModifier ? round($taxModifier->getTotalTaxPerLineItem($orderItem)) : 0, // no GST modifier (e.g. tax free airport orders)
                     'isTaxInclusive' => $isTaxInclusive,
                     'note' => '',
                     'promoCode' => 0, //to be added
@@ -67,7 +67,7 @@ class OrderHelpers
 
         $shippingItemID = Config::inst()->get(OrderHelpers::class, 'shipping_product_item_id');
 
-        if ($shippingItemID && $shippingModifier) {
+        if ($shippingItemID && $shippingModifier instanceof PickUpOrDeliveryModifier) {
             //find out if there is a shiping cost that needs to be added as a line item
             if ($shippingModifier->CalculatedTotal > 0) {
                 $lineItems[] = [
@@ -80,7 +80,7 @@ class OrderHelpers
                     'quantity' => 1,
                     'unitPrice' => $shippingModifier->CalculatedTotal,
                     'unitCost' => 0,
-                    'tax' => $taxModifier ? round($taxModifier->simpleTaxCalculation($shippingModifier->CalculatedTotal)) : 0,
+                    'tax' => $taxModifier instanceof GSTTaxModifier ? round($taxModifier->simpleTaxCalculation($shippingModifier->CalculatedTotal)) : 0,
                     'isTaxInclusive' => $isTaxInclusive,
                     'note' => '',
                     'promoCode' => 0,
