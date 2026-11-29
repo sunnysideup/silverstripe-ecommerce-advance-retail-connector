@@ -51,6 +51,7 @@ class ARTestController extends Controller
     private ProductStock $arConnectionProductStock;
 
     private static $allowed_actions = [
+        'index' => 'ADMIN',
         'getorder' => 'ADMIN',
         'createorder' => 'ADMIN',
         'getcustomer' => 'ADMIN',
