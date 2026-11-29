@@ -167,7 +167,7 @@ class OrderStatusLogSendOrderToAdvanceRetail extends OrderStatusLog
                 . '<p>Please check Advance Retail before sending this order again: it may already be there (notes start with "Website order #' . (int) $order->ID . '").</p>';
             $to = Email::config()->get('admin_email');
             if ($to) {
-                $email = new Email($to, $to, $subject . ' - ' . Director::absoluteBaseURL(), $body);
+                $email = Email::create($to, $to, $subject . ' - ' . Director::absoluteBaseURL(), $body);
                 $email->send();
             }
         } catch (Throwable) {
