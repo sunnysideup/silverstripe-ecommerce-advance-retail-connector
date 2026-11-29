@@ -51,6 +51,7 @@ class ARTestController extends Controller
     private ProductStock $arConnectionProductStock;
 
     private static $allowed_actions = [
+        'index' => 'ADMIN',
         'getorder' => 'ADMIN',
         'createorder' => 'ADMIN',
         'getcustomer' => 'ADMIN',
@@ -111,7 +112,7 @@ class ARTestController extends Controller
         $orderID = (int) $request->param('ID');
         if ($orderID !== 0) {
             $order = Order::get_order_cached((int) $orderID);
-            if ($order && $order->exists()) {
+            if ($order instanceof Order && $order->exists()) {
                 if ($this->mayWrite($request, 'createorder', $orderID)) {
                     $this->showHeader('Creating order #' . $orderID);
                     $this->showResults(

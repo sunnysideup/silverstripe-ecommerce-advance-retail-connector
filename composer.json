@@ -1,35 +1,34 @@
 {
-    "name": "sunnysideup/ecommerce-advance-retail-connector",
-    "type": "silverstripe-vendormodule",
-    "description": "A class that allows developers to make a connection to the AdvanceRetail api",
-    "keywords": [
-        "Silverstripe-CMS",
-        "CMS",
-        "Silverstripe",
-        "e-commerce",
-        "api",
-        "advance retail",
-        "AdvanceRetail"
-    ],
-    "license": "BSD-3-Clause",
-    "authors": [
-        {
-            "name": "Nicolaas Francken",
-            "email": "modules@sunnysideup.co.nz",
-            "role": "lead developer"
-        }
-    ],
-    "require": {
-        "php": "^8.3",
-        "silverstripe/framework": "^6.0",
-        "sunnysideup/ecommerce": "^33.0",
-        "silverstripe/recipe-cms": "^6.0",
-        "sunnysideup/flush": "dev-main",
-        "guzzlehttp/guzzle": "*"
-    },
-    "autoload": {
-        "psr-4": {
-            "Sunnysideup\\EcommerceAdvanceRetailConnector\\": "src/"
-        }
+  "name": "sunnysideup/ecommerce-advance-retail-connector",
+  "type": "silverstripe-vendormodule",
+  "description": "A class that allows developers to make a connection to the AdvanceRetail api",
+  "keywords": [
+    "Silverstripe-CMS",
+    "CMS",
+    "Silverstripe",
+    "e-commerce",
+    "api",
+    "advance retail",
+    "AdvanceRetail"
+  ],
+  "license": "BSD-3-Clause",
+  "authors": [
+    {
+      "name": "Nicolaas Francken",
+      "email": "modules@sunnysideup.co.nz",
+      "role": "lead developer"
     }
+  ],
+  "require": {
+    "silverstripe/framework": "^6.3.10",
+    "sunnysideup/ecommerce": "dev-main",
+    "silverstripe/recipe-cms": "^6.0",
+    "sunnysideup/flush": "dev-main",
+    "guzzlehttp/guzzle": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Sunnysideup\\EcommerceAdvanceRetailConnector\\": "src/"
+    }
+  }
 }
